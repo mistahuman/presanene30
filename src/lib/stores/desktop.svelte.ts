@@ -1,4 +1,4 @@
-export type WindowId = 'contacts' | 'chat' | 'rsvp' | 'poster' | 'info' | 'folder' | 'radio-italia';
+export type WindowId = 'contacts' | 'chat' | 'invite' | 'rsvp' | 'folder' | 'photo';
 
 /** Anything a desktop button can point at: a window, or the fake shutdown. */
 export type Target = WindowId | 'shutdown';
@@ -11,6 +11,8 @@ class Desktop {
 	crashed = $state(false);
 	/** Bumped to start a shower of emoticons. */
 	parties = $state(0);
+	/** Index of the picture shown in the photo viewer. */
+	photo = $state(0);
 	/** Bumped on every nudge so the chat window can restart its shake. */
 	nudges = $state(0);
 

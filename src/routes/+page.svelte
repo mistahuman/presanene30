@@ -4,15 +4,14 @@
 	import BlueScreen from '$lib/components/BlueScreen.svelte';
 	import DesktopIcons from '$lib/components/DesktopIcons.svelte';
 	import Icons from '$lib/components/Icons.svelte';
-	import SignIn from '$lib/components/SignIn.svelte';
+	import Login from '$lib/components/Login.svelte';
 	import StartMenu from '$lib/components/StartMenu.svelte';
 	import Taskbar from '$lib/components/Taskbar.svelte';
 	import Chat from '$lib/components/windows/Chat.svelte';
 	import Contacts from '$lib/components/windows/Contacts.svelte';
 	import Folder from '$lib/components/windows/Folder.svelte';
-	import Info from '$lib/components/windows/Info.svelte';
-	import Poster from '$lib/components/windows/Poster.svelte';
-	import RadioViewer from '$lib/components/windows/RadioViewer.svelte';
+	import Invite from '$lib/components/windows/Invite.svelte';
+	import PhotoViewer from '$lib/components/windows/PhotoViewer.svelte';
 	import Rsvp from '$lib/components/windows/Rsvp.svelte';
 	import { chat } from '$lib/stores/chat.svelte';
 	import { playStartup } from '$lib/sound';
@@ -24,7 +23,6 @@
 	function enter() {
 		signedIn = true;
 		playStartup();
-		desktop.open('contacts');
 		void chat.intro();
 	}
 </script>
@@ -35,18 +33,17 @@
 	{#if !booted}
 		<Boot ondone={() => (booted = true)} />
 	{:else if !signedIn}
-		<SignIn onsignedin={enter} />
+		<Login ondone={enter} />
 	{:else}
 		<DesktopIcons />
 	{/if}
 
 	<Folder />
-	<RadioViewer />
+	<PhotoViewer />
 	<Contacts />
 	<Chat />
 	<Rsvp />
-	<Poster />
-	<Info />
+	<Invite />
 
 	{#if signedIn}
 		<StartMenu />

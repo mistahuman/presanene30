@@ -14,7 +14,7 @@ for her to correct.
 ## Layout
 
 - `src/lib/stores/desktop.svelte.ts` — which windows are open; the stack order is the z-order
-- `src/lib/stores/chat.svelte.ts` — the scripted intro (online toast → nudge → typed messages) and the canned replies
+- `src/lib/stores/chat.svelte.ts` — the scripted intro (online toast → nudge opens Messenger → typed messages) and the canned replies
 - `src/lib/components/Window.svelte` — title bar, drag, maximise, nudge shake
 - `src/lib/components/windows/` — one file per window
 - `src/lib/sound.ts` — sounds synthesised with WebAudio, no Microsoft audio files
@@ -22,6 +22,11 @@ for her to correct.
   new rules go in `extra.css`
 
 No Tailwind and no Skeleton: they would fight the XP look.
+
+## Photos
+
+Images in `src/lib/assets/foto/` appear in "I miei file" automatically; the file name is
+the caption. The repo is public: strip EXIF (location) before committing them.
 
 ## RSVP
 
