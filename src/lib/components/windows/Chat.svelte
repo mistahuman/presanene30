@@ -1,4 +1,5 @@
 <script lang="ts">
+	import nene from '$lib/assets/nene.webp';
 	import { listening } from '$lib/copy';
 	import { emoticon, emoticonButtons, withEmoticons } from '$lib/emoticons';
 	import { chat } from '$lib/stores/chat.svelte';
@@ -38,7 +39,7 @@
 	icon="ico-msn"
 >
 	<header class="msn-head">
-		<div class="msn-avatar">N★</div>
+		<img class="msn-avatar" src={nene} alt="Foto profilo di Nene" />
 		<div>
 			<strong
 				><span class="online"></span>Nene <small style="font-weight:400">(Online)</small></strong

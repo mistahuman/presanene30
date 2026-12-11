@@ -1,4 +1,5 @@
 <script lang="ts">
+	import nene from '$lib/assets/nene.webp';
 	import avatar from '$lib/assets/avatar.webp';
 	import { statuses } from '$lib/copy';
 	import { desktop } from '$lib/stores/desktop.svelte';
@@ -54,7 +55,7 @@
 				{@render group('online', 'Online (5)')}
 				<div class="msn-people" class:hidden={collapsed.online}>
 					<button class="msn-person featured" onclick={() => desktop.open('chat')}>
-						{@render buddy('online-buddy')}
+						<img class="nene-thumb" src={nene} alt="" />
 						<span
 							><b>Nene</b> <span class="msn-tiny">(Online)</span><small>{statuses.nene}</small
 							></span

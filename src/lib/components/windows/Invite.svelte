@@ -106,10 +106,6 @@
 	label="L'invito, aperto in Paint"
 	icon="ico-paint"
 >
-	<div class="paint-menu" aria-hidden="true">
-		<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>I</u>mage</span
-		><span><u>O</u>ptions</span><span><u>H</u>elp</span>
-	</div>
 	<div class="paint">
 		<div class="paint-tools" role="toolbar" aria-label="Strumenti">
 			{#each tools as t (t.id)}
