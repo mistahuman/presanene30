@@ -1,0 +1,5 @@
+package-lock.json
+build
+.svelte-kit
+src/lib/styles/xp.css
+src/lib/components/Icons.svelte
