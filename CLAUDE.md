@@ -42,5 +42,5 @@ put the `/exec` URL in the config.
 
 Public repo. `main` is the official site (`mistahuman.github.io/presanene30/`),
 `develop` is the trial copy (`.../presanene30/dev/`). Work on `develop`, merge into `main`
-once approved. Deploy is manual and always publishes both: `gh workflow run deploy.yml`.
+once approved. A push to either branch deploys, and every deploy publishes both.
 The page shows a home address, so it is `noindex`.
