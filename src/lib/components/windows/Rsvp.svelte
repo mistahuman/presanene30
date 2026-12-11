@@ -36,7 +36,6 @@
 	let sentAttending = '';
 
 	// Sent answers stay on this device, so the guest can come back and read or change them.
-	// The path keeps the official site and the /dev copy apart.
 	const storageKey = () => `rsvp:${demo ? 'demo' : 'live'}:${location.pathname}`;
 
 	onMount(() => {

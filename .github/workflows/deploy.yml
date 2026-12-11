@@ -1,12 +1,8 @@
-# One Pages site, two copies: `main` at the root (the official one) and `develop`
-# under /dev. Whatever starts the run, both are built from their latest commit.
-# A push to either branch publishes. Only `main` may deploy to Pages, so a push to
-# `develop` just starts a run on `main`.
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,28 +11,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref_name }}
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  relay:
-    if: github.ref_name == 'develop'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh workflow run deploy.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-
   build:
-    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -50,20 +32,6 @@ jobs:
         run: npm run build
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
-
-      - uses: actions/checkout@v4
-        with:
-          ref: develop
-          path: develop
-
-      - name: Build develop
-        working-directory: develop
-        run: |
-          npm ci
-          npm run build
-          cp -r build ../build/dev
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/dev
 
       - uses: actions/upload-pages-artifact@v3
         with:
