@@ -268,8 +268,14 @@
 	z-index: 150;
 	overflow: hidden;
 }
-.rain img {
-	display: block;
+.rain canvas {
+	width: 100%;
+	height: 100%;
+}
+/* the trails stay a moment, then clear the way to the ticket */
+.rain canvas.done {
+	opacity: 0;
+	transition: opacity 1s 1.5s;
 }
 .rain span {
 	position: absolute;
