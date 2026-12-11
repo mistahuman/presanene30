@@ -1,5 +1,5 @@
-// Chat messages and replies are Nene's own, copied verbatim (spelling included).
-// Statuses and `listening` are still our drafts.
+// Lines marked HERS are Nene's, copied verbatim (spelling included).
+// Everything else here is our draft for her to correct.
 
 /** Personal messages under the contact names. */
 export const statuses: Record<string, string> = {
@@ -11,7 +11,7 @@ export const statuses: Record<string, string> = {
 
 export const listening = '♪ Zero Assoluto – Svegliarsi la mattina';
 
-/** Typed one after the other as soon as the nudge opens the chat. */
+/** HERS. Typed one after the other as soon as the nudge opens the chat. */
 export const opening = [
 	'Ciao splendore!!',
 	'Ti ricordi che il 14 gennaio è il mio comple??!!',
@@ -21,24 +21,57 @@ export const opening = [
 	'Per confermare clicca qui sotto RSVP e inserisci tutti i tuoi dati sensibili ed emotivi hihihi'
 ];
 
-/** Sent once if the guest has not written anything for a minute. */
+/** HERS. Sent once if the guest has not written anything for a minute. */
 export const ghostingMessage =
 	'Mi stai ghostando??? Ahh ma scusa ho mandato l’invito anche a te? Ma ki 6? Va beh dovresti cambiare nickname in malessere_007_smuack';
 
-/** One reply per emoticon; the first match wins. */
+// HERS: the six automatic replies.
+const readThePaint = 'Se non hai capito le info apri paint XD';
+const present =
+	'sappi che x regalo voglio solo ke tu esprima tutta la tua magika kreatività al my0 comple stupiscimi!11!';
+const hashtag = '#presanenexseo';
+const love = 'tv1kdb (solo se confermi che ci sei però)';
+const photos = 'hai visto le mie f0t1ne in file? Hihihihiiii';
+const sister = 'Vado che mia sorella rompe x il computer uffiiiii glielo devo lasciare ;(';
+
+/**
+ * The first rule whose pattern matches the guest's message wins: questions first,
+ * then emoticons, then a plain hello.
+ */
 export const replyRules: { match: RegExp; reply: string }[] = [
-	{ match: /:-?\)|🙂|😊/u, reply: 'Se non hai capito le info apri paint XD' },
+	{ match: /auguri|buon compleanno/i, reply: 'graaazieee <3 ma me li fai di persona il 16!!' },
 	{
-		match: /:-?D|😄|😃|😁|😂/u,
-		reply:
-			'sappi che x regalo voglio solo ke tu esprima tutta la tua magika kreatività al my0 comple stupiscimi!11!'
+		match: /\+1|plus ?one|\bporto\b|ragazz|fidanzat/i,
+		reply: 'il +1 lo valuto io ;) scrivilo nel modulo'
 	},
-	{ match: /;-?\)|😉/u, reply: '#presanenexseo' },
-	{ match: /<3|\(L\)|❤|😍/iu, reply: 'tv1kdb (solo se confermi che ci sei però)' }
+	{ match: /\bdove\b|indirizzo|\bvia\b/i, reply: 'via Stendhal 35, Milano!! non perderti' },
+	{ match: /quando|che ora|orario/i, reply: 'sabato 16 gennaio, dalle 21:30 till late :D' },
+	{ match: /regalo/i, reply: present },
+	{ match: /\bfoto/i, reply: photos },
+	{ match: /\binfo|invito|paint/i, reply: readThePaint },
+	{
+		match: /non (posso|vengo|riesco|ci sono)|^no\b/i,
+		reply: 'COME NO. ti faccio un trillo finché non cambi idea'
+	},
+	{
+		match: /vengo|ci sono|ci sar[oò]|^s[iì]\b|certo|ovvio/i,
+		reply: 'SIIII!!! allora compila l’RSVP che sennò non vale :D'
+	},
+	{ match: /tvb|tvtb|<3|\(L\)|❤|😍/iu, reply: love },
+	{ match: /;-?\)|😉/u, reply: hashtag },
+	{ match: /:-?D|😄|😃|😁|😂/u, reply: present },
+	{ match: /:-?\)|🙂|😊/u, reply: readThePaint },
+	{ match: /\b(ciao+|ehi+|hey|we+)\b/i, reply: 'ciaooo!! allora vieni??' }
 ];
 
-/** For anything else the guest types. */
-export const fallbackReply =
-	'Vado che mia sorella rompe x il computer uffiiiii glielo devo lasciare ;(';
+/** Used in turn when no rule matches. The first one is HERS. */
+export const fallbackReplies = [
+	sister,
+	'ahahah ok ma vieni vero??',
+	'scs ero afk. quindi confermi?',
+	'asd. il bottone RSVP è lì che ti guarda',
+	'tvb ma voglio una risposta (L)'
+];
 
-export const nudgeReply = 'hai visto le mie f0t1ne in file? Hihihihiiii';
+/** HERS. */
+export const nudgeReply = photos;

@@ -1,4 +1,4 @@
-import { fallbackReply, ghostingMessage, nudgeReply, opening, replyRules } from '$lib/copy';
+import { fallbackReplies, ghostingMessage, nudgeReply, opening, replyRules } from '$lib/copy';
 import { playMessage, playNudge, playOnline } from '$lib/sound';
 import { desktop } from './desktop.svelte';
 
@@ -15,6 +15,7 @@ class Chat {
 	/** Set once the guest writes or nudges: no ghosting complaint after that. */
 	#answered = false;
 	#lastNudge = 0;
+	#fallbacks = 0;
 
 	/** Nene's messages are typed one after the other, never on top of each other. */
 	#say(text: string) {
@@ -31,12 +32,13 @@ class Chat {
 
 	/** The scripted opening, run once after sign-in. */
 	async intro() {
-		// Messenger is up as soon as the desktop is; the nudge follows with the chat.
-		await wait(250);
+		// Messenger is up as soon as the desktop is, then Nene comes online, then the nudge.
+		await wait(150);
 		desktop.open('contacts');
+		await wait(1500);
 		playOnline();
 		desktop.toast = 'Nene ha appena effettuato l’accesso.';
-		await wait(1800);
+		await wait(2200);
 		this.log.push({ from: 'system', text: 'Nene ti ha inviato un trillo!' });
 		desktop.open('chat');
 		playNudge();
@@ -54,7 +56,7 @@ class Chat {
 		this.#answered = true;
 		this.log.push({ from: 'me', text });
 		const rule = replyRules.find((r) => r.match.test(text));
-		void this.#say(rule?.reply ?? fallbackReply);
+		void this.#say(rule?.reply ?? fallbackReplies[this.#fallbacks++ % fallbackReplies.length]);
 	}
 
 	sendNudge() {

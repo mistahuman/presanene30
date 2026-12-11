@@ -4,8 +4,8 @@ Birthday invite for Nene (party 16 January 2027), rebuilt from a single HTML fil
 wrote. Italian UI. **Her texts and jokes are hers: do not rewrite them.** The code and
 docs are in English as everywhere else.
 
-`src/lib/copy.ts` holds the chat script: opening, ghosting message and one reply per
-emoticon are hers, verbatim, spelling included. Only the contact statuses are our drafts.
+`src/lib/copy.ts` holds the chat script. Lines marked HERS are Nene's, verbatim, spelling
+included; the keyword replies, extra fallbacks and contact statuses are our drafts.
 
 The invite is a Paint window (`windows/Invite.svelte`): the text is on the sheet, the
 guest can draw over it. `poster.webp` is her old graphic, currently unused.

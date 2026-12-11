@@ -121,15 +121,64 @@
 		</div>
 		<div class="paint-area">
 			<div class="paint-sheet">
-				<div class="paint-text">
-					<p>Invito ufficiale</p>
-					<h2 class="paint-underline">PRESANENE30</h2>
-					<p>Sabato 16 gennaio</p>
-					<p>Via Stendhal 35</p>
-					<p>dalle 21.30</p>
-					<button class="paint-rsvp paint-underline" onclick={() => desktop.open('rsvp')}
-						>RSVP</button
-					>
+				<!-- Shakes every edge, as if it had all been drawn with a mouse. -->
+				<svg class="paint-filter" aria-hidden="true">
+					<filter id="mouse-hand">
+						<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" />
+						<feDisplacementMap in="SourceGraphic" scale="6" />
+					</filter>
+				</svg>
+				<div class="paint-art">
+					<svg class="paint-doodles" viewBox="0 0 800 900" aria-hidden="true">
+						<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+							<!-- highlighter blob behind the name, missing the mark a bit -->
+							<path
+								d="M60 215Q240 150 480 190T760 200Q790 270 700 300Q420 340 170 305Q40 290 60 215Z"
+								fill="#fff200"
+								stroke="none"
+							/>
+							<!-- wonky star -->
+							<path d="M82 40l22 82-68-52 88-6-72 60 26-80" stroke="#ff7f27" stroke-width="9" />
+							<!-- sun that ran out of rays -->
+							<path
+								d="M712 60c34-8 52 22 38 46s-56 22-62-8 10-36 30-36m38-14l22-24m-6 62l34 4m-48 34l18 30m-118-66l-34-8"
+								stroke="#ff00ff"
+								stroke-width="8"
+							/>
+							<!-- heart -->
+							<path
+								d="M80 680c-60-50-30-100 4-62 22-48 78-12 36 28l-36 40"
+								stroke="#ed1c24"
+								stroke-width="10"
+							/>
+							<!-- cake -->
+							<path
+								d="M640 760l6-70 112 8-8 70-110-8m8-44q26 26 52 2t50 6m-76-34l4-40m36 42l6-38"
+								stroke="#8b4513"
+								stroke-width="8"
+							/>
+							<path d="M670 610l8-16 6 18m34 4l10-18 5 20" stroke="#ff7f27" stroke-width="8" />
+							<!-- arrows begging for a click -->
+							<path
+								d="M150 800q60 40 120 20m-34-26l38 24-36 24"
+								stroke="#22b14c"
+								stroke-width="11"
+							/>
+							<path d="M610 870q-30-10-70-40m4 34l-8-38 40 2" stroke="#a349a4" stroke-width="11" />
+						</g>
+					</svg>
+					<div class="paint-text">
+						<p class="l1">Invito uffiCiale</p>
+						<h2>
+							{#each 'PRESANENE30' as letter, i (i)}
+								<span>{letter}</span>
+							{/each}
+						</h2>
+						<p class="l2">Sabato 16 gennaio</p>
+						<p class="l3">Via Stendhal 35</p>
+						<p class="l4">dalle 21.30</p>
+						<button class="paint-rsvp" onclick={() => desktop.open('rsvp')}>RSVP!!1!</button>
+					</div>
 				</div>
 				<canvas
 					bind:this={canvas}
