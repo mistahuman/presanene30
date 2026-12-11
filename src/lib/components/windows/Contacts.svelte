@@ -64,7 +64,7 @@
 					<button class="msn-person" onclick={() => desktop.open('invite')}>
 						{@render buddy('online-buddy')}
 						<span
-							>Presanene30 <span class="msn-tiny">(Online)</span><small>🌐 guarda l’invito</small
+							>Presanene30 <span class="msn-tiny">(Online)</span><small>🎨 guarda l’invito</small
 							></span
 						>
 					</button>

@@ -1,13 +1,6 @@
-import { fallbackReplies, nudgeReply, replyRules } from '$lib/copy';
+import { fallbackReply, ghostingMessage, nudgeReply, opening, replyRules } from '$lib/copy';
 import { playMessage, playNudge, playOnline } from '$lib/sound';
 import { desktop } from './desktop.svelte';
-
-/** Nene's opening messages, from the original page. */
-const opening = [
-	'Ciao splendore!!',
-	"Da vera compleannista non potevo perdere l'occasione di festeggiare il passaggio ai miei 30 anni in grande stile, con il solo intento di obbligare tutte le persone che amo a riunirsi nella stessa stanza ed esibire tutte le forze sociali a disposizione (e tutto l'amore nei miei confronti)!!",
-	'Quindi aspetto tua conferma tv1kdvb'
-];
 
 export type Entry = { from: 'nene' | 'me' | 'system'; text: string };
 
@@ -19,7 +12,8 @@ class Chat {
 	/** True once the opening messages have all arrived. */
 	done = $state(false);
 	#queue = Promise.resolve();
-	#fallbacks = 0;
+	/** Set once the guest writes or nudges: no ghosting complaint after that. */
+	#answered = false;
 	#lastNudge = 0;
 
 	/** Nene's messages are typed one after the other, never on top of each other. */
@@ -51,18 +45,23 @@ class Chat {
 		opening.forEach((text) => this.#say(text));
 		await this.#queue;
 		this.done = true;
+		setTimeout(() => {
+			if (!this.#answered) void this.#say(ghostingMessage);
+		}, 60000);
 	}
 
 	send(text: string) {
+		this.#answered = true;
 		this.log.push({ from: 'me', text });
 		const rule = replyRules.find((r) => r.match.test(text));
-		void this.#say(rule?.reply ?? fallbackReplies[this.#fallbacks++ % fallbackReplies.length]);
+		void this.#say(rule?.reply ?? fallbackReply);
 	}
 
 	sendNudge() {
 		// Real MSN had a cooldown too.
 		if (Date.now() - this.#lastNudge < 3000) return;
 		this.#lastNudge = Date.now();
+		this.#answered = true;
 		this.log.push({ from: 'system', text: 'Hai inviato un trillo.' });
 		playNudge();
 		desktop.nudges++;

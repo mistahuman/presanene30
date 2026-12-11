@@ -3,7 +3,7 @@
 
 	const icons: { target: WindowId; icon: string; text: string }[] = [
 		{ target: 'contacts', icon: 'ico-msn', text: 'MSN Messenger' },
-		{ target: 'invite', icon: 'ico-web', text: 'Invito' },
+		{ target: 'invite', icon: 'ico-paint', text: 'Paint' },
 		{ target: 'folder', icon: 'ico-folder', text: 'I miei file' }
 	];
 </script>

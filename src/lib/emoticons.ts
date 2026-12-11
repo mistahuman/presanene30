@@ -12,7 +12,7 @@ const emoticons: Record<string, string> = {
 
 const pattern = /:\)|:D|;\)|:P|:\(|<3|\(L\)|\(A\)|\(Y\)/gi;
 
-export const emoticonButtons = [':)', ':D', ';)', ':P', '(L)'];
+export const emoticonButtons = [':)', ':D', ';)', '<3'];
 
 export function emoticon(code: string) {
 	return emoticons[code.toUpperCase()] ?? code;

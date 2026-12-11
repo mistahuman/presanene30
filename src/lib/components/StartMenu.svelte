@@ -23,7 +23,7 @@
 		<div class="startitems">
 			{@render item('contacts', 'ico-msn', 'MSN Messenger')}
 			{@render item('chat', 'ico-mail', 'Hai 1 nuovo messaggio')}
-			{@render item('invite', 'ico-web', 'L’invito')}
+			{@render item('invite', 'ico-paint', 'Paint (l’invito)')}
 			{@render item('folder', 'ico-folder', 'I miei file')}
 			<hr />
 			{@render item('shutdown', 'ico-folder', 'Chiudi sessione… (non pakka)')}

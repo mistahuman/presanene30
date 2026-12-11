@@ -31,21 +31,6 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
 
-      # Temporary: feature/v2 served under /v2 so the two versions can be compared.
-      - uses: actions/checkout@v4
-        with:
-          ref: feature/v2
-          path: preview
-
-      - name: Build preview
-        working-directory: preview
-        run: |
-          npm ci
-          npm run build
-          cp -r build ../build/v2
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/v2
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

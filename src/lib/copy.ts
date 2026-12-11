@@ -1,5 +1,5 @@
-// Everything in this file is a DRAFT written for Nene to correct in her own voice.
-// Texts that came from her original page live in the components.
+// Chat messages and replies are Nene's own, copied verbatim (spelling included).
+// Statuses and `listening` are still our drafts.
 
 /** Personal messages under the contact names. */
 export const statuses: Record<string, string> = {
@@ -11,30 +11,34 @@ export const statuses: Record<string, string> = {
 
 export const listening = '♪ Zero Assoluto – Svegliarsi la mattina';
 
-/** The first rule whose pattern matches the guest's message wins. */
+/** Typed one after the other as soon as the nudge opens the chat. */
+export const opening = [
+	'Ciao splendore!!',
+	'Ti ricordi che il 14 gennaio è il mio comple??!!',
+	"Ecco allora ovviamente non potevo perdere l'occasione di festeggiare il passaggio ai miei 30 anni in grande stile, con il solo intento di obbligare le persone che amo a riunirsi nella stessa stanza ed esibire tutte le forze sociali a disposizione (e l’infinito amore nei miei confronti)!!",
+	'Quindi ti aspetto SABATO 16 GENNAIO a Milano City x festeggiare all night long ;)',
+	'Ci vediamo in Via Stendhal 35 dalle 21.30 till very very late, cena liquida senza limiti offerta da moi <3',
+	'Per confermare clicca qui sotto RSVP e inserisci tutti i tuoi dati sensibili ed emotivi hihihi'
+];
+
+/** Sent once if the guest has not written anything for a minute. */
+export const ghostingMessage =
+	'Mi stai ghostando??? Ahh ma scusa ho mandato l’invito anche a te? Ma ki 6? Va beh dovresti cambiare nickname in malessere_007_smuack';
+
+/** One reply per emoticon; the first match wins. */
 export const replyRules: { match: RegExp; reply: string }[] = [
-	{ match: /auguri|buon compleanno/i, reply: 'graaazieee <3 ma me li fai di persona il 16!!' },
-	{ match: /\+1|plus|porto|ragazz|fidanzat/i, reply: 'il +1 lo valuto io ;) scrivilo nel modulo' },
-	{ match: /dove|indirizzo|via/i, reply: 'via Stendhal 35, Milano!! non perderti' },
-	{ match: /quando|che ora|orario/i, reply: 'sabato 16 gennaio, dalle 21:30 till late :D' },
-	{ match: /regalo/i, reply: 'il regalo sei tu (ma anche un regalo va bene) :P' },
+	{ match: /:-?\)|🙂|😊/u, reply: 'Se non hai capito le info apri paint XD' },
 	{
-		match: /non (posso|vengo|riesco|ci sono)|^no\b/i,
-		reply: 'COME NO. ti faccio un trillo finché non cambi idea'
+		match: /:-?D|😄|😃|😁|😂/u,
+		reply:
+			'sappi che x regalo voglio solo ke tu esprima tutta la tua magika kreatività al my0 comple stupiscimi!11!'
 	},
-	{
-		match: /vengo|ci sono|^s[iì]\b|certo|ovvio/i,
-		reply: 'SIIII!!! allora compila l’RSVP che sennò non vale :D'
-	},
-	{ match: /ciao|ehi|hey|we+\b/i, reply: 'ciaooo!! allora vieni??' }
+	{ match: /;-?\)|😉/u, reply: '#presanenexseo' },
+	{ match: /<3|\(L\)|❤|😍/iu, reply: 'tv1kdb (solo se confermi che ci sei però)' }
 ];
 
-/** Used in turn when no rule matches. */
-export const fallbackReplies = [
-	'ahahah ok ma vieni vero??',
-	'scs ero afk. quindi confermi?',
-	'asd. il bottone RSVP è lì che ti guarda',
-	'tvb ma voglio una risposta (L)'
-];
+/** For anything else the guest types. */
+export const fallbackReply =
+	'Vado che mia sorella rompe x il computer uffiiiii glielo devo lasciare ;(';
 
-export const nudgeReply = 'ehiii ho capito!! :P';
+export const nudgeReply = 'hai visto le mie f0t1ne in file? Hihihihiiii';
