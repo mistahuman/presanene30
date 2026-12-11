@@ -417,14 +417,6 @@
 		top: 18px;
 	}
 }
-.paint-menu {
-	display: flex;
-	gap: 18px;
-	padding: 4px 10px;
-	background: #c0c0c0;
-	color: #000;
-	font-size: 13px;
-}
 .paint {
 	flex: 1;
 	min-height: 0;
@@ -459,6 +451,10 @@
 }
 .paint-sheet {
 	position: relative;
+	/* It is a picture, not a page: the only thing to click is RSVP. */
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: default;
 	container-type: inline-size;
 	aspect-ratio: 8 / 9;
 	min-height: 0;
@@ -854,4 +850,11 @@ img.msn-avatar {
 	border: 2px solid #5fbf3a;
 	border-radius: 4px;
 	flex-shrink: 0;
+}
+
+.stars-count {
+	min-width: 3ch;
+	margin-left: 8px;
+	font-size: 18px;
+	font-weight: bold;
 }

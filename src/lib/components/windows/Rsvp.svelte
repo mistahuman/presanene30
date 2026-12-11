@@ -260,6 +260,7 @@
 									onclick={() => (answers.stars = n)}>★</button
 								>
 							{/each}
+							<output class="stars-count">{answers.stars ?? '–'}/5</output>
 							<button
 								type="button"
 								class="stars-zero"
