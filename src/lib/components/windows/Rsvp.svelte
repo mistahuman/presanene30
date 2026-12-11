@@ -251,12 +251,6 @@
 						</div>
 						<fieldset class="stars">
 							<legend>Quanto giudichi simpatico il tuo +1 da 0 a 5 stelline?</legend>
-							<button
-								type="button"
-								class="stars-zero"
-								aria-pressed={answers.stars === 0}
-								onclick={() => (answers.stars = 0)}>0</button
-							>
 							{#each [1, 2, 3, 4, 5] as n (n)}
 								<button
 									type="button"
@@ -266,6 +260,12 @@
 									onclick={() => (answers.stars = n)}>★</button
 								>
 							{/each}
+							<button
+								type="button"
+								class="stars-zero"
+								aria-pressed={answers.stars === 0}
+								onclick={() => (answers.stars = 0)}>💀 zero stelle</button
+							>
 						</fieldset>
 						{#if answers.stars !== null}
 							<input type="hidden" name="plusone_stars" value={answers.stars} />

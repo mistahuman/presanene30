@@ -775,8 +775,10 @@
 	font-weight: bold;
 	color: #555;
 	border: 1px solid #999;
-	border-radius: 50%;
-	margin-right: 6px;
+	border-radius: 20px;
+	height: 32px;
+	padding: 0 12px;
+	margin-left: 10px;
 }
 .stars .stars-zero[aria-pressed='true'] {
 	background: #333;
