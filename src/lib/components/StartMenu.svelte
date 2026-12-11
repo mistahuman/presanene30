@@ -26,7 +26,7 @@
 			{@render item('invite', 'ico-paint', 'Paint (l’invito)')}
 			{@render item('folder', 'ico-folder', 'I miei file')}
 			<hr />
-			{@render item('shutdown', 'ico-folder', 'Chiudi sessione… (non pakka)')}
+			{@render item('shutdown', 'ico-power', 'Chiudi sessione… (non pakkare)')}
 		</div>
 	</section>
 {/if}
