@@ -5,7 +5,6 @@
 	import Window from '../Window.svelte';
 
 	const demo = RSVP_ENDPOINT === '';
-	const steps = ['Chi sei', 'Ci sarai?', 'Extra'];
 
 	let step = $state(0);
 	let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -16,13 +15,17 @@
 	let dj = $state(false);
 	let firstName = $state('');
 	let stageName = $state('');
-	let pages: HTMLElement[] = $state([]);
+	let pages: Record<string, HTMLElement> = $state({});
 
 	const going = $derived(attending === 'si');
+	const bringing = $derived(going && plusOne);
+	// The +1 gets a step of its own, only for who asks for it.
+	const steps = $derived(['Chi sei', 'Ci sarai?', ...(bringing ? ['Il tuo +1'] : []), 'Extra']);
+	const current = $derived(steps[step]);
 
 	/** Shows the browser's own message on the first invalid field of the current page. */
 	function pageIsValid() {
-		return [...pages[step].querySelectorAll('input')].every((input) => input.reportValidity());
+		return [...pages[current].querySelectorAll('input')].every((input) => input.reportValidity());
 	}
 
 	async function submit(e: SubmitEvent) {
@@ -86,15 +89,16 @@
 						{going
 							? 'Ci vediamo in pista, '
 							: 'Ti strappazzo la prossima volta, '}{firstName.trim()}! ✦
-						{#if going && plusOne}Il tuo +1 non è approvato automaticamente.{/if}
+						{#if bringing}Il tuo +1 non è approvato automaticamente. Seguirà messaggino da Nene per
+							farti sap!{/if}
 					</p>
 					{#if going}
 						<div class="ticket">
 							<span>PRESANENE 30 · CLUB TOUR</span>
 							<strong>{stageName.trim()}</strong>
-							<span>È IN LISTA ★ 16.01.27 · H 21:30</span>
+							<span>SEI IN LISTA ★ 16.01.27 · H 21:30</span>
 							{#if dj}<span>🎧 ANCHE IN CONSOLLE</span>{/if}
-							<small>fai uno screenshot e mettilo nelle storie</small>
+							<small>fai uno screenshot e mettilo sul tuo myspace</small>
 						</div>
 					{/if}
 					{#if demo}
@@ -115,7 +119,7 @@
 						<p class="wizard-demo">Anteprima: per ora le risposte non vengono salvate.</p>
 					{/if}
 
-					<section bind:this={pages[0]} class:hidden={step !== 0}>
+					<section bind:this={pages['Chi sei']} class:hidden={current !== 'Chi sei'}>
 						<small class="wizard-overline">THE OFFICIAL GUEST LIST · DATA UNICA</small>
 						<h2>Benvenuto nella lista invitati</h2>
 						<div class="formfield">
@@ -156,7 +160,7 @@
 						</div>
 					</section>
 
-					<section bind:this={pages[1]} class:hidden={step !== 1}>
+					<section bind:this={pages['Ci sarai?']} class:hidden={current !== 'Ci sarai?'}>
 						<h2>Ci sarai?</h2>
 						<div class="choices">
 							<label
@@ -173,45 +177,49 @@
 								<input type="checkbox" bind:checked={plusOne} />
 								Vorrei richiedere un +1 (soggetto all'insindacabile giudizio simpatia di Nene)
 							</label>
-							{#if plusOne}
-								<div class="formfield">
-									<label for="plusname">Nome del +1 richiesto *</label>
-									<input
-										id="plusname"
-										name="plusone_name"
-										type="text"
-										placeholder="Nome e cognome"
-										maxlength="100"
-										required
-									/>
-								</div>
-								<fieldset class="stars">
-									<legend>Quanto giudichi simpatico il tuo +1 da 0 a 5 stelline?</legend>
-									<button
-										type="button"
-										class="stars-zero"
-										aria-pressed={stars === 0}
-										onclick={() => (stars = 0)}>0</button
-									>
-									{#each [1, 2, 3, 4, 5] as n (n)}
-										<button
-											type="button"
-											class:lit={stars !== null && n <= stars}
-											aria-label="{n} stelline"
-											aria-pressed={stars === n}
-											onclick={() => (stars = n)}>★</button
-										>
-									{/each}
-								</fieldset>
-								{#if stars !== null}
-									<input type="hidden" name="plusone_stars" value={stars} />
-									<p class="stars-verdict" role="status">NON MI INTERESSA TANTO DECIDO IO</p>
-								{/if}
-							{/if}
 						{/if}
 					</section>
 
-					<section bind:this={pages[2]} class:hidden={step !== 2}>
+					{#if bringing}
+						<section bind:this={pages['Il tuo +1']} class:hidden={current !== 'Il tuo +1'}>
+							<h2>Il tuo +1</h2>
+							<div class="formfield">
+								<label for="plusname">Nome del +1 richiesto *</label>
+								<input
+									id="plusname"
+									name="plusone_name"
+									type="text"
+									placeholder="Nome e cognome"
+									maxlength="100"
+									required
+								/>
+							</div>
+							<fieldset class="stars">
+								<legend>Quanto giudichi simpatico il tuo +1 da 0 a 5 stelline?</legend>
+								<button
+									type="button"
+									class="stars-zero"
+									aria-pressed={stars === 0}
+									onclick={() => (stars = 0)}>0</button
+								>
+								{#each [1, 2, 3, 4, 5] as n (n)}
+									<button
+										type="button"
+										class:lit={stars !== null && n <= stars}
+										aria-label="{n} stelline"
+										aria-pressed={stars === n}
+										onclick={() => (stars = n)}>★</button
+									>
+								{/each}
+							</fieldset>
+							{#if stars !== null}
+								<input type="hidden" name="plusone_stars" value={stars} />
+								<p class="stars-verdict" role="status">NON MI INTERESSA TANTO DECIDO IO</p>
+							{/if}
+						</section>
+					{/if}
+
+					<section bind:this={pages['Extra']} class:hidden={current !== 'Extra'}>
 						<h2>Ultimi dettagli</h2>
 						{#if going}
 							<label class="checkrow dj-row">
