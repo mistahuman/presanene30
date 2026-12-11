@@ -690,3 +690,16 @@
 .msn-list .msn-profile-copy {
 	justify-content: center;
 }
+
+.xplogin-maker {
+	display: block;
+	font-size: 18px;
+	margin-bottom: 2px;
+}
+.wizard-overline {
+	display: block;
+	margin-top: 12px;
+	color: #e6218a;
+	font-weight: bold;
+	letter-spacing: 1px;
+}

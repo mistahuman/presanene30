@@ -18,6 +18,7 @@
 	<div class="xplogin-band"></div>
 	<div class="xplogin-main">
 		<div class="xplogin-intro">
+			<span class="xplogin-maker">Nenesoft</span>
 			<span class="xplogin-brand">Windows <i>30</i></span>
 			<p>Per iniziare, fai clic sul tuo nome utente</p>
 		</div>

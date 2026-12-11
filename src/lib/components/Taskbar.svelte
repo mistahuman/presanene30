@@ -6,7 +6,7 @@
 		{ id: 'contacts', icon: 'ico-msn', text: 'MSN Messenger' },
 		{ id: 'chat', icon: 'ico-mail', text: 'Nene (Online)' },
 		{ id: 'invite', icon: 'ico-web', text: 'Invito' },
-		{ id: 'rsvp', icon: 'ico-rsvp', text: 'Lista invitati' },
+		{ id: 'rsvp', icon: 'ico-rsvp', text: 'ENTRA_IN_LISTA.exe' },
 		{ id: 'folder', icon: 'ico-folder', text: 'I miei file' },
 		{ id: 'photo', icon: 'ico-folder', text: 'Foto' }
 	];

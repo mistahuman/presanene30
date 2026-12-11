@@ -57,7 +57,7 @@
 <Window
 	id="rsvp"
 	class="rsvp-window"
-	title="Procedura guidata Lista Invitati"
+	title="ENTRA_IN_LISTA.exe — PRESANENE 30"
 	label="RSVP per la festa"
 	icon="ico-rsvp"
 >
@@ -114,6 +114,7 @@
 					{/if}
 
 					<section bind:this={pages[0]} class:hidden={step !== 0}>
+						<small class="wizard-overline">THE OFFICIAL GUEST LIST · DATA UNICA</small>
 						<h2>Benvenuto nella lista invitati</h2>
 						<div class="formfield">
 							<label for="name">Nome *</label>
