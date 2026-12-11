@@ -32,4 +32,5 @@ put the `/exec` URL in the config.
 
 ## Deploy
 
-GitHub Pages, workflow is manual only. The page shows a home address, so it is `noindex`.
+Live at `mistahuman.github.io/presanene30/`, public repo. Deploy is manual:
+`gh workflow run deploy.yml`. The page shows a home address, so it is `noindex`.
