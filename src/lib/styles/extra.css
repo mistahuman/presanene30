@@ -268,14 +268,17 @@
 	z-index: 150;
 	overflow: hidden;
 }
+.rain img {
+	display: block;
+}
 .rain span {
 	position: absolute;
-	top: -60px;
+	top: -140px;
 	animation: fall 2.6s ease-in forwards;
 }
 @keyframes fall {
 	to {
-		transform: translateY(calc(100dvh + 90px)) rotate(300deg);
+		transform: translateY(calc(100dvh + 170px)) rotate(300deg);
 	}
 }
 @media (prefers-reduced-motion: reduce) {
