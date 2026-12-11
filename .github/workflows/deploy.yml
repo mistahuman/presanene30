@@ -1,3 +1,5 @@
+# One Pages site, two copies: `main` at the root (the official one) and `develop`
+# under /dev. Whatever branch starts the run, both are built from their latest commit.
 name: Deploy to GitHub Pages
 
 on:
@@ -17,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -30,6 +34,20 @@ jobs:
         run: npm run build
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          path: develop
+
+      - name: Build develop
+        working-directory: develop
+        run: |
+          npm ci
+          npm run build
+          cp -r build ../build/dev
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/dev
 
       - uses: actions/upload-pages-artifact@v3
         with:

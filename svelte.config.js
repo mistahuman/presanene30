@@ -1,7 +1,10 @@
 import adapter from '@sveltejs/adapter-static';
 
 // When deploying to GitHub Pages the repo name becomes the base path.
-const base = process.env.GITHUB_REPOSITORY ? '/' + process.env.GITHUB_REPOSITORY.split('/')[1] : '';
+// BASE_PATH overrides it, for the `develop` copy served under /dev.
+const base =
+	process.env.BASE_PATH ??
+	(process.env.GITHUB_REPOSITORY ? '/' + process.env.GITHUB_REPOSITORY.split('/')[1] : '');
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
