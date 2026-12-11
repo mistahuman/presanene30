@@ -10,7 +10,8 @@ const COLUMNS = [
 	'plusone_stars',
 	'dj',
 	'dj_genre',
-	'dedica'
+	'dedica',
+	'id'
 ];
 const HEADER = [
 	'Quando',
@@ -22,7 +23,8 @@ const HEADER = [
 	'Simpatia +1',
 	'Fa il DJ?',
 	'Genere',
-	'Dedica'
+	'Dedica',
+	'Id'
 ];
 
 function doPost(e) {
@@ -36,11 +38,26 @@ function doPost(e) {
 	try {
 		const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
 		if (sheet.getLastRow() === 0) sheet.appendRow(HEADER);
-		sheet.appendRow([new Date(), ...COLUMNS.map((key) => clean(data[key]))]);
+		const row = [new Date(), ...COLUMNS.map((key) => clean(data[key]))];
+		const existing = findRow(sheet, row.length, row[row.length - 1]);
+		// The same guest sending again (changed their mind): update their row, no duplicate.
+		if (existing) sheet.getRange(existing, 1, 1, row.length).setValues([row]);
+		else sheet.appendRow(row);
 	} finally {
 		lock.releaseLock();
 	}
 	return reply({ ok: true });
+}
+
+// Row number of the guest with this id, or 0. The id sits in the last column.
+function findRow(sheet, column, id) {
+	if (!/^[\w-]{8,64}$/.test(id) || sheet.getLastRow() < 2) return 0;
+	const found = sheet
+		.getRange(2, column, sheet.getLastRow() - 1, 1)
+		.createTextFinder(id)
+		.matchEntireCell(true)
+		.findNext();
+	return found ? found.getRow() : 0;
 }
 
 // A value starting with = + - @ would run as a formula in the sheet.

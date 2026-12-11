@@ -11,6 +11,8 @@
 	let step = $state(0);
 	let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
 	let answers = $state({
+		/** Tells the sheet this is the same guest sending again, so it updates their row. */
+		id: '',
 		name: '',
 		surname: '',
 		stageName: '',
@@ -70,7 +72,10 @@
 		}
 
 		if (!demo) {
+			answers.id ||=
+				crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 			const data = new FormData(e.currentTarget as HTMLFormElement);
+			data.set('id', answers.id);
 			status = 'sending';
 			try {
 				// A urlencoded body keeps this a "simple" request: Apps Script cannot answer a preflight.
