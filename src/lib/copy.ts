@@ -21,7 +21,7 @@ export const opening = [
 	'Per confermare clicca qui sotto RSVP e inserisci tutti i tuoi dati sensibili ed emotivi hihihi'
 ];
 
-/** HERS. Sent once if the guest has not written anything for a minute. */
+/** HERS. Sent once if after a minute the guest has neither written nor sent the RSVP. */
 export const ghostingMessage =
 	'Mi stai ghostando??? Ahh ma scusa ho mandato l’invito anche a te? Ma ki 6? Va beh dovresti cambiare nickname in malessere_007_smuack';
 
@@ -75,3 +75,9 @@ export const fallbackReplies = [
 
 /** HERS. */
 export const nudgeReply = photos;
+
+/** Nene's message in the chat right after the RSVP. */
+export const rsvpReaction = {
+	yes: 'SIIIIII!!! sei in lista <3 conserva tutte le energie sociali, ci vediamo il 16!!',
+	no: 'ah. ok. no no figurati, non ci sono rimasta malissimo :( ti ho solo tolto dai top friends di myspace'
+};

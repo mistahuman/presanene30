@@ -15,6 +15,8 @@ class Desktop {
 	photo = $state(0);
 	/** Bumped on every nudge so the chat window can restart its shake. */
 	nudges = $state(0);
+	/** True once the guest has sent the RSVP, now or on an earlier visit. */
+	rsvpSent = $state(false);
 
 	get active(): WindowId | undefined {
 		return this.stack.at(-1);

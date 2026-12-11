@@ -1,4 +1,11 @@
-import { fallbackReplies, ghostingMessage, nudgeReply, opening, replyRules } from '$lib/copy';
+import {
+	fallbackReplies,
+	ghostingMessage,
+	nudgeReply,
+	opening,
+	replyRules,
+	rsvpReaction
+} from '$lib/copy';
 import { playMessage, playNudge, playOnline } from '$lib/sound';
 import { desktop } from './desktop.svelte';
 
@@ -48,7 +55,7 @@ class Chat {
 		await this.#queue;
 		this.done = true;
 		setTimeout(() => {
-			if (!this.#answered) void this.#say(ghostingMessage);
+			if (!this.#answered && !desktop.rsvpSent) void this.#say(ghostingMessage);
 		}, 60000);
 	}
 
@@ -57,6 +64,11 @@ class Chat {
 		this.log.push({ from: 'me', text });
 		const rule = replyRules.find((r) => r.match.test(text));
 		void this.#say(rule?.reply ?? fallbackReplies[this.#fallbacks++ % fallbackReplies.length]);
+	}
+
+	async reactToRsvp(going: boolean) {
+		await this.#say(going ? rsvpReaction.yes : rsvpReaction.no);
+		if (desktop.active !== 'chat') desktop.toast = 'Nene ti ha scritto un messaggio.';
 	}
 
 	sendNudge() {
