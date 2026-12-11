@@ -1,8 +1,27 @@
 // RSVP receiver. Paste into the Apps Script editor of a Google Sheet, then
 // Deploy > New deployment > Web app, "Execute as: me", "Who has access: anyone".
 
-const COLUMNS = ['name', 'surname', 'stage_name', 'attending', 'plusone_name', 'note'];
-const HEADER = ['Quando', 'Nome', 'Cognome', "Nome d'arte", 'Ci sarà?', '+1 richiesto', 'Nota'];
+const COLUMNS = [
+	'name',
+	'surname',
+	'stage_name',
+	'attending',
+	'plusone_name',
+	'dj',
+	'dj_genre',
+	'note'
+];
+const HEADER = [
+	'Quando',
+	'Nome',
+	'Cognome',
+	"Nome d'arte",
+	'Ci sarà?',
+	'+1 richiesto',
+	'Fa il DJ?',
+	'Genere',
+	'Nota'
+];
 
 function doPost(e) {
 	const data = e.parameter;

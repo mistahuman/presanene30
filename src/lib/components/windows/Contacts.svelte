@@ -35,37 +35,18 @@
 	label="MSN Messenger - elenco contatti"
 	icon="ico-msn"
 >
-	<nav class="msn-real-menu" aria-label="Menu MSN">
-		<button>File</button>
-		<button>Contacts</button>
-		<button onclick={() => desktop.open('chat')}>Actions</button>
-		<button onclick={() => desktop.open('info')}>Tools</button>
-		<button onclick={() => desktop.open('info')}>Help</button>
-	</nav>
 	<div class="msn-contacts-main">
 		<div class="msn-branding">
 			<span class="msn-orbit" aria-hidden="true"><i></i><b></b><em></em><strong></strong></span>
 			<b class="msn-logo-text">msn</b><span>Messenger</span>
-			<span class="msn-chev" aria-hidden="true">⌄</span>
 		</div>
 		<div class="msn-profile">
 			<div class="msn-profile-avatar"><img src={avatar} alt="Avatar in stile MSN" /></div>
 			<div class="msn-profile-copy">
 				<div class="msn-user-name">
-					guest_invitatodelcuore_4e <span class="muted-grey">(Online)</span><span
-						class="msn-profile-chevron">▼</span
-					>
+					guest_invitatodelcuore_4e <span class="muted-grey">(Online)</span>
 				</div>
-				<div class="msn-personal">&lt;i love my amica nene!!&gt; <span>▾</span></div>
-				<div class="msn-quick">
-					<button onclick={() => desktop.open('chat')}>✉ &nbsp;<b>(1)</b></button>
-					<button onclick={() => desktop.open('info')}
-						><span class="mini-globe">◉</span> My Space</button
-					>
-					<button onclick={() => desktop.open('poster')}
-						><span class="mini-butterfly">✿</span> MSN Today</button
-					>
-				</div>
+				<div class="msn-personal">&lt;i love my amica nene!!&gt;</div>
 			</div>
 		</div>
 		<div class="msn-contact-region">
@@ -80,9 +61,12 @@
 						>
 						<span class="nudge">★</span>
 					</button>
-					<button class="msn-person" onclick={() => desktop.open('info')}>
+					<button class="msn-person" onclick={() => desktop.open('invite')}>
 						{@render buddy('online-buddy')}
-						<span>Presanene30 <span class="msn-tiny">(Online)</span></span>
+						<span
+							>Presanene30 <span class="msn-tiny">(Online)</span><small>🌐 guarda l’invito</small
+							></span
+						>
 					</button>
 					{#each online as name (name)}
 						<div class="msn-person">
@@ -91,13 +75,6 @@
 							>
 						</div>
 					{/each}
-				</div>
-				{@render group('mobile', 'Mobile (1)')}
-				<div class="msn-people" class:hidden={collapsed.mobile}>
-					<button class="msn-person" onclick={() => desktop.open('rsvp')}>
-						{@render buddy('mobile-buddy')}
-						<span>RSVP.exe <span class="msn-tiny">(Mobile)</span></span>
-					</button>
 				</div>
 				{@render group('offline', 'Offline (6)')}
 				<div class="msn-people offline-people" class:hidden={collapsed.offline}>

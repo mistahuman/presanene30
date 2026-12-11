@@ -3,13 +3,12 @@
 	import { desktop, type WindowId } from '$lib/stores/desktop.svelte';
 
 	const tasks: { id: WindowId; icon: string; text: string }[] = [
-		{ id: 'radio-italia', icon: 'ico-poster', text: 'Radio_Italia.webp' },
-		{ id: 'folder', icon: 'ico-folder', text: 'I miei file' },
 		{ id: 'contacts', icon: 'ico-msn', text: 'MSN Messenger' },
 		{ id: 'chat', icon: 'ico-mail', text: 'Nene (Online)' },
-		{ id: 'rsvp', icon: 'ico-rsvp', text: 'RSVP.exe' },
-		{ id: 'poster', icon: 'ico-poster', text: 'Invito.jpg' },
-		{ id: 'info', icon: 'ico-disc', text: 'Info.txt' }
+		{ id: 'invite', icon: 'ico-web', text: 'Invito' },
+		{ id: 'rsvp', icon: 'ico-rsvp', text: 'Lista invitati' },
+		{ id: 'folder', icon: 'ico-folder', text: 'I miei file' },
+		{ id: 'photo', icon: 'ico-folder', text: 'Foto' }
 	];
 
 	let time = $state('');

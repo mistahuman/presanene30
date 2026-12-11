@@ -42,6 +42,8 @@ class Chat {
 		desktop.toast = 'Nene ha appena effettuato l’accesso.';
 		await wait(2600);
 		this.log.push({ from: 'system', text: 'Nene ti ha inviato un trillo!' });
+		// The nudge brings Messenger up: contact list first, conversation on top.
+		desktop.open('contacts');
 		desktop.open('chat');
 		playNudge();
 		desktop.nudges++;

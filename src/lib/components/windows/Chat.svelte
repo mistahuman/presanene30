@@ -83,7 +83,7 @@
 					type="button"
 					class="bright-btn rsvp-cta"
 					class:pulse={chat.done}
-					onclick={() => desktop.open('rsvp')}>💬 RSVP ↗</button
+					onclick={() => desktop.open('invite')}>💌 L’invito ↗</button
 				>
 			</div>
 			<form class="reply-form" onsubmit={send}>
