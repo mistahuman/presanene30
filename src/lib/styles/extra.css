@@ -858,3 +858,44 @@ img.msn-avatar {
 	font-size: 18px;
 	font-weight: bold;
 }
+
+/* A folder full of photos: thumbnails in a tight grid, and a viewer worth opening. */
+.folder .filegrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+	align-content: start;
+	gap: 8px;
+	padding: 12px;
+}
+.folder .radio-file {
+	width: auto;
+	min-width: 0;
+	gap: 6px;
+	padding: 6px 4px;
+}
+.folder .file-thumb {
+	width: 100%;
+	height: 90px;
+	object-fit: cover;
+}
+.folder .radio-file .filetitle {
+	max-width: 100%;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+@media (min-width: 701px) {
+	.window.radio-viewer {
+		width: min(720px, 80vw);
+		height: min(700px, calc(100dvh - 90px));
+		left: calc(50% - min(360px, 40vw));
+		top: 25px;
+	}
+}
+.imageview-canvas {
+	padding: 10px;
+}
+.imageview-canvas img {
+	width: 100%;
+	height: 100%;
+	box-shadow: none;
+}
