@@ -20,7 +20,8 @@ guest can draw over it. `poster.webp` is her old graphic, currently unused.
 - `src/lib/stores/chat.svelte.ts` — the scripted intro (online toast → nudge opens Messenger → typed messages) and the canned replies
 - `src/lib/components/Window.svelte` — title bar, drag, maximise, nudge shake
 - `src/lib/components/windows/` — one file per window
-- `src/lib/sound.ts` — sounds synthesised with WebAudio, no Microsoft audio files
+- `src/lib/sound.ts` — the original XP / MSN sounds (`assets/suoni/`, Microsoft's,
+  Marco's call to ship them), with WebAudio beeps as fallback
 - `src/lib/styles/xp.css` — her original stylesheet, layered overrides and all. Leave it;
   new rules go in `extra.css`
 
