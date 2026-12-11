@@ -688,6 +688,58 @@
 	height: 18px;
 	accent-color: #e6218a;
 }
+.stars {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	border: 0;
+	margin: 10px 0 0;
+	padding: 0;
+}
+.stars legend {
+	margin-bottom: 6px;
+	font-weight: bold;
+}
+.stars button {
+	min-width: 40px;
+	height: 40px;
+	background: none;
+	border: 0;
+	font-size: 32px;
+	line-height: 1;
+	color: #c4c4c4;
+}
+.stars button.lit {
+	color: #f5b301;
+}
+.stars .stars-zero {
+	font-size: 16px;
+	font-weight: bold;
+	color: #555;
+	border: 1px solid #999;
+	border-radius: 50%;
+	margin-right: 6px;
+}
+.stars .stars-zero[aria-pressed='true'] {
+	background: #333;
+	color: #fff;
+}
+.stars-verdict {
+	font-family: Impact, 'Arial Black', sans-serif;
+	font-style: italic;
+	font-size: 19px;
+	color: #d6117a;
+	margin: 8px 0;
+}
+.wizard-page textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	padding: 6px;
+	border: 1px solid #7f9db9;
+	resize: vertical;
+}
 .dj-row {
 	background: #f1ecff;
 	border: 2px dashed #7b55d6;

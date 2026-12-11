@@ -7,9 +7,10 @@ const COLUMNS = [
 	'stage_name',
 	'attending',
 	'plusone_name',
+	'plusone_stars',
 	'dj',
 	'dj_genre',
-	'note'
+	'dedica'
 ];
 const HEADER = [
 	'Quando',
@@ -18,9 +19,10 @@ const HEADER = [
 	"Nome d'arte",
 	'Ci sarà?',
 	'+1 richiesto',
+	'Simpatia +1',
 	'Fa il DJ?',
 	'Genere',
-	'Nota'
+	'Dedica'
 ];
 
 function doPost(e) {

@@ -10,7 +10,7 @@
 		if (loading) return;
 		unlockAudio();
 		loading = true;
-		setTimeout(ondone, 1600);
+		setTimeout(ondone, 900);
 	}
 </script>
 

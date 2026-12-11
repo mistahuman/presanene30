@@ -11,6 +11,8 @@
 	let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
 	let attending = $state('');
 	let plusOne = $state(false);
+	/** How likeable the +1 is, 0 to 5; null until the guest says. */
+	let stars = $state<number | null>(null);
 	let dj = $state(false);
 	let firstName = $state('');
 	let stageName = $state('');
@@ -158,12 +160,12 @@
 						<h2>Ci sarai?</h2>
 						<div class="choices">
 							<label
-								><input type="radio" name="attending" value="si" required bind:group={attending} /> 🪩
-								CI SONO!</label
+								><input type="radio" name="attending" value="si" required bind:group={attending} />
+								CHIAROOOOO</label
 							>
 							<label
-								><input type="radio" name="attending" value="no" bind:group={attending} /> 😢 NON POSSO
-								:(</label
+								><input type="radio" name="attending" value="no" bind:group={attending} /> FACCIO CAGARE
+								NON CI SONO</label
 							>
 						</div>
 						{#if going}
@@ -183,6 +185,28 @@
 										required
 									/>
 								</div>
+								<fieldset class="stars">
+									<legend>Quanto giudichi simpatico il tuo +1 da 0 a 5 stelline?</legend>
+									<button
+										type="button"
+										class="stars-zero"
+										aria-pressed={stars === 0}
+										onclick={() => (stars = 0)}>0</button
+									>
+									{#each [1, 2, 3, 4, 5] as n (n)}
+										<button
+											type="button"
+											class:lit={stars !== null && n <= stars}
+											aria-label="{n} stelline"
+											aria-pressed={stars === n}
+											onclick={() => (stars = n)}>★</button
+										>
+									{/each}
+								</fieldset>
+								{#if stars !== null}
+									<input type="hidden" name="plusone_stars" value={stars} />
+									<p class="stars-verdict" role="status">NON MI INTERESSA TANTO DECIDO IO</p>
+								{/if}
 							{/if}
 						{/if}
 					</section>
@@ -208,14 +232,8 @@
 							{/if}
 						{/if}
 						<div class="formfield">
-							<label for="note">Una nota speciale facoltativa</label>
-							<input
-								id="note"
-								name="note"
-								type="text"
-								placeholder="Scrivi qui se vuoi lasciarmi una nota"
-								maxlength="120"
-							/>
+							<label for="dedica">Lascia una dedica</label>
+							<textarea id="dedica" name="dedica" rows="3" maxlength="200"></textarea>
 						</div>
 						<label class="checkrow">
 							<input type="checkbox" required />

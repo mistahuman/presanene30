@@ -31,17 +31,17 @@ class Chat {
 
 	/** The scripted opening, run once after sign-in. */
 	async intro() {
-		await wait(900);
+		// Messenger is up as soon as the desktop is; the nudge follows with the chat.
+		await wait(250);
+		desktop.open('contacts');
 		playOnline();
 		desktop.toast = 'Nene ha appena effettuato l’accesso.';
-		await wait(2600);
+		await wait(1800);
 		this.log.push({ from: 'system', text: 'Nene ti ha inviato un trillo!' });
-		// The nudge brings Messenger up: contact list first, conversation on top.
-		desktop.open('contacts');
 		desktop.open('chat');
 		playNudge();
 		desktop.nudges++;
-		await wait(1400);
+		await wait(900);
 		opening.forEach((text) => this.#say(text));
 		await this.#queue;
 		this.done = true;
