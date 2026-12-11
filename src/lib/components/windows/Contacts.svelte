@@ -1,5 +1,6 @@
 <script lang="ts">
 	import avatar from '$lib/assets/avatar.webp';
+	import { statuses } from '$lib/copy';
 	import { desktop } from '$lib/stores/desktop.svelte';
 	import Window from '../Window.svelte';
 
@@ -68,36 +69,13 @@
 			</div>
 		</div>
 		<div class="msn-contact-region">
-			<div class="msn-sidebar" aria-label="Scorciatoie Messenger">
-				<button class="msn-sideicon msn-personicon" aria-label="Contatti">
-					<svg class="pixelicon"><use href="#ico-msn" /></svg>
-				</button>
-				<button
-					class="msn-sideicon"
-					aria-label="Nuovo messaggio"
-					onclick={() => desktop.open('chat')}><span>🔔</span></button
-				>
-				<button class="msn-sideicon" aria-label="Invito" onclick={() => desktop.open('poster')}
-					><span>✉️</span></button
-				>
-				<button class="msn-sideicon" aria-label="Info evento" onclick={() => desktop.open('info')}
-					><span>☺</span></button
-				>
-				<button class="msn-sideicon" aria-label="RSVP" onclick={() => desktop.open('rsvp')}
-					><span>🎁</span></button
-				>
-				<button class="msn-sideicon" aria-label="Mi piace" onclick={() => desktop.open('rsvp')}
-					><span>♥</span></button
-				>
-			</div>
 			<div class="msn-contact-space">
 				{@render group('online', 'Online (5)')}
 				<div class="msn-people" class:hidden={collapsed.online}>
 					<button class="msn-person featured" onclick={() => desktop.open('chat')}>
 						{@render buddy('online-buddy')}
 						<span
-							><b>Nene</b> <span class="msn-tiny">(Online)</span><small
-								>✉ 1 nuovo messaggio — apri la chat!</small
+							><b>Nene</b> <span class="msn-tiny">(Online)</span><small>{statuses.nene}</small
 							></span
 						>
 						<span class="nudge">★</span>
@@ -107,7 +85,11 @@
 						<span>Presanene30 <span class="msn-tiny">(Online)</span></span>
 					</button>
 					{#each online as name (name)}
-						<div class="msn-person">{@render buddy('online-buddy')}<span>{name}</span></div>
+						<div class="msn-person">
+							{@render buddy('online-buddy')}<span
+								>{name}{#if statuses[name]}<small>{statuses[name]}</small>{/if}</span
+							>
+						</div>
 					{/each}
 				</div>
 				{@render group('mobile', 'Mobile (1)')}
@@ -125,22 +107,5 @@
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class="msn-contacts-bottom">
-		<button class="msn-add" onclick={() => desktop.open('rsvp')}
-			><span>＋</span> Add a Contact</button
-		>
-		<button class="msn-search" onclick={() => desktop.open('chat')}
-			>Search the web... <span>▾</span></button
-		>
-		<button
-			class="msn-retro-banner"
-			aria-label="Apri il nuovo invito da Nene"
-			onclick={() => desktop.open('chat')}
-		>
-			<span class="msn-banner-small">✨ 1 NEW MESSAGE</span>
-			<strong>NENE TI HA<br />SCRITTO!</strong>
-			<span>16.01.27 · PRESANENE 30 &nbsp; ↗</span>
-		</button>
 	</div>
 </Window>

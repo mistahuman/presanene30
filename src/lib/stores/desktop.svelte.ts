@@ -1,7 +1,7 @@
 export type WindowId = 'contacts' | 'chat' | 'rsvp' | 'poster' | 'info' | 'folder' | 'radio-italia';
 
-/** Anything a desktop button can point at: a window, or a fake system action. */
-export type Target = WindowId | 'trash' | 'shutdown';
+/** Anything a desktop button can point at: a window, or the fake shutdown. */
+export type Target = WindowId | 'shutdown';
 
 class Desktop {
 	/** Open windows, bottom to top: the last one has focus. */
@@ -9,6 +9,8 @@ class Desktop {
 	startMenu = $state(false);
 	toast = $state<string | null>(null);
 	crashed = $state(false);
+	/** Bumped to start a shower of emoticons. */
+	parties = $state(0);
 	/** Bumped on every nudge so the chat window can restart its shake. */
 	nudges = $state(0);
 
@@ -31,7 +33,7 @@ class Desktop {
 			this.crashed = true;
 			return;
 		}
-		const id = target === 'trash' ? 'info' : target;
+		const id = target;
 		this.stack = [...this.stack.filter((w) => w !== id), id];
 		if (id === 'chat') this.toast = null;
 	}

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { RSVP_ENDPOINT } from '$lib/config';
+	import { playOnline } from '$lib/sound';
+	import { desktop } from '$lib/stores/desktop.svelte';
 	import Window from '../Window.svelte';
 
 	const demo = RSVP_ENDPOINT === '';
@@ -7,6 +9,18 @@
 	let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
 	let message = $state('');
 	let plusOne = $state(false);
+	/** Set when the guest says yes: it fills the souvenir ticket. */
+	let ticket = $state<string | null>(null);
+
+	function celebrate(data: FormData) {
+		if (data.get('attending') !== 'si') {
+			ticket = null;
+			return;
+		}
+		ticket = String(data.get('stage_name')).trim();
+		desktop.parties++;
+		playOnline();
+	}
 
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
@@ -23,6 +37,7 @@
 		if (demo) {
 			status = 'sent';
 			message = reply + ' DEMO: non è stata inviata alcuna registrazione.';
+			celebrate(data);
 			return;
 		}
 
@@ -35,6 +50,7 @@
 			if (!json.ok) throw new Error(json.error);
 			status = 'sent';
 			message = reply;
+			celebrate(data);
 		} catch {
 			status = 'error';
 			message = 'Ops, la connessione è caduta (tipico 56k). Riprova tra un attimo!';
@@ -160,6 +176,14 @@
 					{@attach (el) => el.scrollIntoView({ block: 'nearest' })}
 				>
 					{message}
+				</div>
+			{/if}
+			{#if ticket && status === 'sent'}
+				<div class="ticket" {@attach (el) => el.scrollIntoView({ block: 'nearest' })}>
+					<span>PRESANENE 30 · CLUB TOUR</span>
+					<strong>{ticket}</strong>
+					<span>È IN LISTA ★ 16.01.27 · H 21:30</span>
+					<small>fai uno screenshot e mettilo nelle storie</small>
 				</div>
 			{/if}
 		</form>

@@ -1,17 +1,33 @@
 <script lang="ts">
-	import { chat, messages } from '$lib/stores/chat.svelte';
+	import { listening } from '$lib/copy';
+	import { emoticon, emoticonButtons, withEmoticons } from '$lib/emoticons';
+	import { chat } from '$lib/stores/chat.svelte';
 	import { desktop } from '$lib/stores/desktop.svelte';
 	import Window from '../Window.svelte';
 
 	let log: HTMLElement;
+	let input: HTMLInputElement;
+	let draft = $state('');
 
-	// Keep the newest message in view while Nene types.
+	// Keep the newest message in view.
 	$effect(() => {
-		void chat.shown;
-		void chat.typing;
-		void chat.nudged;
+		void chat.log.length;
+		void desktop.active;
 		log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
 	});
+
+	function send(e: SubmitEvent) {
+		e.preventDefault();
+		const text = draft.trim();
+		if (!text) return;
+		chat.send(text);
+		draft = '';
+	}
+
+	function insert(code: string) {
+		draft += (draft && !draft.endsWith(' ') ? ' ' : '') + code;
+		input.focus();
+	}
 </script>
 
 <Window
@@ -21,53 +37,66 @@
 	label="Messaggio MSN di Nene"
 	icon="ico-msn"
 >
-	<div class="menubar">
-		<span>File</span><span>Modifica</span><span>Azioni</span><span>Strumenti</span><span>?</span>
-	</div>
 	<header class="msn-head">
 		<div class="msn-avatar">N★</div>
 		<div>
 			<strong
 				><span class="online"></span>Nene <small style="font-weight:400">(Online)</small></strong
 			>
-			<p>«tv1kdvb»</p>
+			<p>«tv1kdvb» · {listening}</p>
 		</div>
 	</header>
 	<div class="messenger-body">
 		<div class="chat-col">
-			<div class="chat-tools">
-				<span aria-hidden="true">☺ &nbsp; Emoticon</span>
-				<span aria-hidden="true">✦ &nbsp; Animoticon</span>
-				<button class="nudge-btn" onclick={() => chat.sendNudge()}>🔔 &nbsp; Trillo</button>
-			</div>
 			<div class="chatbox" bind:this={log} aria-live="polite">
 				<p class="systemtext">Nene ha iniziato una conversazione.</p>
-				{#if chat.received}
-					<p class="nudgetext">Nene ti ha inviato un trillo!</p>
-				{/if}
-				{#each messages.slice(0, chat.shown) as text, i (i)}
-					<p>
-						<span class="who">Nene:</span>
-						{#if i === 0}<span class="stamp">17:27</span>{/if}<br />{text}
-					</p>
-				{/each}
-				{#each { length: chat.nudged }, i (i)}
-					<p class="nudgetext">Hai inviato un trillo.</p>
+				{#each chat.log as entry, i (i)}
+					{#if entry.from === 'system'}
+						<p class="nudgetext">{entry.text}</p>
+					{:else}
+						<p>
+							<span class="who" class:me={entry.from === 'me'}
+								>{entry.from === 'me' ? 'Tu' : 'Nene'}:</span
+							><br />{withEmoticons(entry.text)}
+						</p>
+					{/if}
 				{/each}
 			</div>
 			<div class="typing">{chat.typing ? 'Nene sta scrivendo un messaggio…' : ''}</div>
-			<div class="chat-action">
-				<button class="bright-btn" class:pulse={chat.done} onclick={() => desktop.open('rsvp')}
-					>💬 RSVP ↗</button
+			<div class="chat-tools">
+				{#each emoticonButtons as code (code)}
+					<button
+						type="button"
+						class="emo-btn"
+						aria-label="Emoticon {code}"
+						onclick={() => insert(code)}>{emoticon(code)}</button
+					>
+				{/each}
+				<button
+					type="button"
+					class="nudge-btn"
+					aria-label="Invia un trillo"
+					onclick={() => chat.sendNudge()}
+					><span aria-hidden="true">🔔</span> <span class="nudge-word">Trillo</span></button
+				>
+				<button
+					type="button"
+					class="bright-btn rsvp-cta"
+					class:pulse={chat.done}
+					onclick={() => desktop.open('rsvp')}>💬 RSVP ↗</button
 				>
 			</div>
-			<div class="chat-compose">
-				<div class="chat-compose-head">
-					<span>☺</span><span>✎</span><span>Aa</span>
-					<span class="msn-compose-hint">MSN Messenger</span>
-				</div>
-				<div class="chat-inputfake">Scrivi un messaggio a Nene... ▋</div>
-			</div>
+			<form class="reply-form" onsubmit={send}>
+				<input
+					bind:this={input}
+					bind:value={draft}
+					aria-label="Messaggio per Nene"
+					placeholder="Scrivi un messaggio a Nene..."
+					maxlength="200"
+					autocomplete="off"
+				/>
+				<button class="std-button" type="submit">Invia</button>
+			</form>
 		</div>
 	</div>
 </Window>

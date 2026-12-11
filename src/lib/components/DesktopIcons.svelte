@@ -10,9 +10,7 @@
 			text: 'I miei file',
 			label: 'Apri la cartella I miei file'
 		},
-		{ target: 'rsvp', icon: 'ico-rsvp', text: 'RSVP.exe', label: 'Apri il modulo RSVP' },
-		{ target: 'info', icon: 'ico-pc', text: 'Info festa', label: 'Apri informazioni festa' },
-		{ target: 'trash', icon: 'ico-trash', text: 'Cestino', label: 'Apri il cestino' }
+		{ target: 'rsvp', icon: 'ico-rsvp', text: 'RSVP.exe', label: 'Apri il modulo RSVP' }
 	];
 </script>
 

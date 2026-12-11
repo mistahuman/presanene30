@@ -4,6 +4,9 @@ Birthday invite for Nene (party 16 January 2027), rebuilt from a single HTML fil
 wrote. Italian UI. **Her texts and jokes are hers: do not rewrite them.** The code and
 docs are in English as everywhere else.
 
+`src/lib/copy.ts` holds every text we wrote ourselves (statuses, chat replies): drafts
+for her to correct.
+
 ## Commands
 
 `make install` · `make dev` · `make build` · `make lint`
@@ -11,7 +14,7 @@ docs are in English as everywhere else.
 ## Layout
 
 - `src/lib/stores/desktop.svelte.ts` — which windows are open; the stack order is the z-order
-- `src/lib/stores/chat.svelte.ts` — the scripted intro (online toast → nudge → typed messages)
+- `src/lib/stores/chat.svelte.ts` — the scripted intro (online toast → nudge → typed messages) and the canned replies
 - `src/lib/components/Window.svelte` — title bar, drag, maximise, nudge shake
 - `src/lib/components/windows/` — one file per window
 - `src/lib/sound.ts` — sounds synthesised with WebAudio, no Microsoft audio files

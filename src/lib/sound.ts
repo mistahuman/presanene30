@@ -22,6 +22,11 @@ function tone(freq: number, start: number, length: number, type: OscillatorType,
 	osc.stop(t + length);
 }
 
+export function playStartup() {
+	// A soft rising chord.
+	[311, 466, 622, 932].forEach((freq, i) => tone(freq, i * 0.14, 0.9 - i * 0.1, 'sine', 0.09));
+}
+
 export function playOnline() {
 	tone(660, 0, 0.25, 'sine', 0.15);
 	tone(880, 0.12, 0.35, 'sine', 0.15);
