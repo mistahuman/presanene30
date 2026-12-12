@@ -52,5 +52,5 @@
 			</button>
 		{/if}
 	{/each}
-	<div class="systray">✉ <span>{time}</span></div>
+	<div class="systray"><span>{time}</span></div>
 </footer>

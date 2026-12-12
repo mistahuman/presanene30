@@ -25,6 +25,13 @@
 		playStartup();
 		void chat.intro();
 	}
+
+	// The balloon goes away on its own, like the real one.
+	$effect(() => {
+		if (!desktop.toast) return;
+		const timer = setTimeout(() => (desktop.toast = null), 6000);
+		return () => clearTimeout(timer);
+	});
 </script>
 
 <Icons />
