@@ -19,7 +19,7 @@ const HEADER = [
 	'Cognome',
 	"Nome d'arte",
 	'Ci sarà?',
-	'+1 richiesto',
+	'Nome del +1',
 	'Simpatia +1',
 	'Fa il DJ?',
 	'Genere',
