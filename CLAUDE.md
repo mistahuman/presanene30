@@ -34,10 +34,10 @@ the caption. The repo is public: strip EXIF (location) before committing them.
 
 ## RSVP
 
-`RSVP_ENDPOINT` in `src/lib/config.ts` is empty → demo mode, with a warning on screen.
-To go live: create a Google Sheet (ideally in Nene's account), paste `apps-script/rsvp.gs`
-into Extensions → Apps Script, deploy as a web app (execute as owner, access: anyone),
-put the `/exec` URL in the config.
+`RSVP_ENDPOINT` in `src/lib/config.ts` points to the web app of `apps-script/rsvp.gs`,
+bound to a Google Sheet in Marco's account (execute as owner, access: anyone). Empty =
+demo mode. After changing the script, edit the existing deployment with a new version so
+the URL stays the same.
 
 ## Deploy
 
