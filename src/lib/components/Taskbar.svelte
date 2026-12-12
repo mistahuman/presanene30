@@ -8,7 +8,8 @@
 		{ id: 'invite', icon: 'ico-paint', text: 'invito.bmp - Paint' },
 		{ id: 'rsvp', icon: 'ico-rsvp', text: 'ENTRA_IN_LISTA.exe' },
 		{ id: 'folder', icon: 'ico-folder', text: 'I miei file' },
-		{ id: 'photo', icon: 'ico-folder', text: 'Foto' }
+		{ id: 'photo', icon: 'ico-folder', text: 'Foto' },
+		{ id: 'mines', icon: 'ico-mines', text: 'Campo minato' }
 	];
 
 	let time = $state('');

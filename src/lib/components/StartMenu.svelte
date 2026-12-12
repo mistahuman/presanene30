@@ -25,6 +25,7 @@
 			{@render item('chat', 'ico-mail', 'Hai 1 nuovo messaggio')}
 			{@render item('invite', 'ico-paint', 'Paint (l’invito)')}
 			{@render item('folder', 'ico-folder', 'I miei file')}
+			{@render item('mines', 'ico-mines', 'Campo minato')}
 			<hr />
 			{@render item('shutdown', 'ico-power', 'Chiudi sessione… (non pakkare)')}
 		</div>

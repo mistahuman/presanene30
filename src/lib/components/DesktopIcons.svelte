@@ -4,7 +4,8 @@
 	const icons: { target: WindowId; icon: string; text: string }[] = [
 		{ target: 'contacts', icon: 'ico-msn', text: 'MSN Messenger' },
 		{ target: 'invite', icon: 'ico-paint', text: 'Paint' },
-		{ target: 'folder', icon: 'ico-folder', text: 'I miei file' }
+		{ target: 'folder', icon: 'ico-folder', text: 'I miei file' },
+		{ target: 'mines', icon: 'ico-mines', text: 'Campo minato' }
 	];
 </script>
 

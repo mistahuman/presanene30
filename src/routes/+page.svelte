@@ -10,6 +10,7 @@
 	import Chat from '$lib/components/windows/Chat.svelte';
 	import Contacts from '$lib/components/windows/Contacts.svelte';
 	import Folder from '$lib/components/windows/Folder.svelte';
+	import Mines from '$lib/components/windows/Mines.svelte';
 	import Invite from '$lib/components/windows/Invite.svelte';
 	import PhotoViewer from '$lib/components/windows/PhotoViewer.svelte';
 	import Rsvp from '$lib/components/windows/Rsvp.svelte';
@@ -51,6 +52,7 @@
 	<Chat />
 	<Rsvp />
 	<Invite />
+	<Mines />
 
 	{#if signedIn}
 		<StartMenu />

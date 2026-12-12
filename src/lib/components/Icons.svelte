@@ -1,3 +1,7 @@
+<script lang="ts">
+	import face from '$lib/assets/facce/nene.webp';
+</script>
+
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="ico-folder" viewBox="0 0 48 48"><path d="M3 13h18l4 4h20v25H3z" fill="#e6aa27" stroke="#3f2a15" stroke-width="2"/><path d="M5 9h19l4 6H5z" fill="#fbe38b" stroke="#543411" stroke-width="2"/><path d="M5 19h40l-5 23H5z" fill="#ffd95e" stroke="#634013" stroke-width="2"/><path d="M8 23h30" stroke="#fff3a7" stroke-width="2"/></symbol>
  <symbol id="ico-msn" viewBox="0 0 48 48"><defs><radialGradient id="g-green" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#e4ffc4"/><stop offset=".4" stop-color="#7bd034"/><stop offset="1" stop-color="#23801a"/></radialGradient><radialGradient id="g-blue" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#d5f4ff"/><stop offset=".4" stop-color="#34aaea"/><stop offset="1" stop-color="#0d4f9e"/></radialGradient></defs><g stroke="#1f6b1c" stroke-width="1"><path d="M20 41c0-12 6-18 13-18s13 6 13 18c-6 4-20 4-26 0z" fill="url(#g-green)"/><circle cx="33" cy="13" r="9" fill="url(#g-green)"/></g><g stroke="#fff" stroke-width="1.6"><path d="M2 44c0-13 6-19 14-19s14 6 14 19c-7 4-21 4-28 0z" fill="url(#g-blue)"/><circle cx="16" cy="15" r="10" fill="url(#g-blue)"/></g></symbol>
@@ -6,4 +10,5 @@
  <symbol id="ico-power" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="9" fill="#e2492c" stroke="#fff" stroke-width="3"/><path d="M17 15a13 13 0 1 0 14 0M24 10v14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
  <symbol id="ico-mail" viewBox="0 0 48 48"><path d="M4 12h40v29H4z" fill="#fff" stroke="#363636" stroke-width="2"/><path d="M5 14l19 15L43 14" fill="none" stroke="#6e8ac8" stroke-width="3"/><path d="M6 38l14-12M41 38L29 26" stroke="#b2bdca" stroke-width="2"/><circle cx="37" cy="8" r="7" fill="#e22a35" stroke="#fff" stroke-width="1"/><path d="M37 3v7m0 3v1" stroke="#fff" stroke-width="2"/></symbol>
  <symbol id="ico-rsvp" viewBox="0 0 48 48"><path d="M6 3h26l9 9v32H6z" fill="#f8fff8" stroke="#454545" stroke-width="2"/><path d="M31 3v11h10" fill="#e1e1e1" stroke="#454545" stroke-width="1.5"/><path d="M12 21l4 5 8-10m-12 17h22m-22 5h16" fill="none" stroke="#008f4a" stroke-width="3"/></symbol>
+ <symbol id="ico-mines" viewBox="0 0 48 48"><path d="M2 2h44v44H2z" fill="#c0c0c0" stroke="#555" stroke-width="2"/><image href={face} x="6" y="4" width="36" height="40"/></symbol>
 </svg>

@@ -1,4 +1,4 @@
-export type WindowId = 'contacts' | 'chat' | 'invite' | 'rsvp' | 'folder' | 'photo';
+export type WindowId = 'contacts' | 'chat' | 'invite' | 'rsvp' | 'folder' | 'photo' | 'mines';
 
 /** Anything a desktop button can point at: a window, or the fake shutdown. */
 export type Target = WindowId | 'shutdown';
