@@ -4,6 +4,7 @@
 	import { playOnline } from '$lib/sound';
 	import { chat } from '$lib/stores/chat.svelte';
 	import { desktop } from '$lib/stores/desktop.svelte';
+	import CopyDialog from '../CopyDialog.svelte';
 	import Window from '../Window.svelte';
 
 	const demo = RSVP_ENDPOINT === '';
@@ -65,7 +66,7 @@
 
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
-		if (!pageIsValid()) return;
+		if (status === 'sending' || !pageIsValid()) return;
 		if (step < steps.length - 1) {
 			step++;
 			return;
@@ -77,12 +78,15 @@
 			const data = new FormData(e.currentTarget as HTMLFormElement);
 			data.set('id', answers.id);
 			status = 'sending';
+			// Long enough to enjoy the flying sheets, even on a fast connection.
+			const shown = new Promise((done) => setTimeout(done, 2000));
 			try {
 				// A urlencoded body keeps this a "simple" request: Apps Script cannot answer a preflight.
 				const body = new URLSearchParams(data as unknown as Record<string, string>);
 				const res = await fetch(RSVP_ENDPOINT, { method: 'POST', body });
 				const json = await res.json();
 				if (!json.ok) throw new Error(json.error);
+				await shown;
 			} catch {
 				status = 'error';
 				return;
@@ -335,4 +339,7 @@
 			</div>
 		</form>
 	</div>
+	{#if status === 'sending'}
+		<CopyDialog />
+	{/if}
 </Window>
