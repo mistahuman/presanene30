@@ -1,4 +1,5 @@
 <script lang="ts">
+	import emule from '$lib/assets/emule/emule.png';
 	import face from '$lib/assets/facce/nene.webp';
 </script>
 
@@ -11,5 +12,5 @@
  <symbol id="ico-mail" viewBox="0 0 48 48"><path d="M4 12h40v29H4z" fill="#fff" stroke="#363636" stroke-width="2"/><path d="M5 14l19 15L43 14" fill="none" stroke="#6e8ac8" stroke-width="3"/><path d="M6 38l14-12M41 38L29 26" stroke="#b2bdca" stroke-width="2"/><circle cx="37" cy="8" r="7" fill="#e22a35" stroke="#fff" stroke-width="1"/><path d="M37 3v7m0 3v1" stroke="#fff" stroke-width="2"/></symbol>
  <symbol id="ico-rsvp" viewBox="0 0 48 48"><path d="M6 3h26l9 9v32H6z" fill="#f8fff8" stroke="#454545" stroke-width="2"/><path d="M31 3v11h10" fill="#e1e1e1" stroke="#454545" stroke-width="1.5"/><path d="M12 21l4 5 8-10m-12 17h22m-22 5h16" fill="none" stroke="#008f4a" stroke-width="3"/></symbol>
  <symbol id="ico-mines" viewBox="0 0 48 48"><path d="M2 2h44v44H2z" fill="#c0c0c0" stroke="#555" stroke-width="2"/><image href={face} x="6" y="4" width="36" height="40"/></symbol>
- <symbol id="ico-emule" viewBox="0 0 48 48"><g stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"><path d="M15 20C7 13 6 4 9 3s10 6 12 14zM33 20c8-7 9-16 6-17s-10 6-12 14z" fill="#a9825f"/><path d="M13 22c0-8 5-10 11-10s11 2 11 10l-2 14c-1 6-4 9-9 9s-8-3-9-9z" fill="#c29a73"/><ellipse cx="24" cy="37" rx="9" ry="7" fill="#f0dcc0"/></g><g fill="#1d130d"><circle cx="19" cy="24" r="2.5"/><circle cx="29" cy="24" r="2.5"/><circle cx="20.500" cy="36" r="1.5"/><circle cx="27.500" cy="36" r="1.5"/></g></symbol>
+ <symbol id="ico-emule" viewBox="0 0 48 48"><image href={emule} width="48" height="48"/></symbol>
 </svg>
