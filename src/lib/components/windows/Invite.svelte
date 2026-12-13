@@ -171,7 +171,7 @@
 							{/each}
 						</h2>
 						<p class="l2">Sabato 16 gennaio</p>
-						<p class="l3">Via Stendhal 35</p>
+						<p class="l3">Via Stendhal 35, Milano</p>
 						<p class="l4">dalle 21.30</p>
 						<button class="paint-rsvp" onclick={() => desktop.open('rsvp')}>RSVP!!1!</button>
 					</div>

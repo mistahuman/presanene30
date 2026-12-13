@@ -513,7 +513,8 @@
 	font-size: 11cqw;
 	transform: rotate(2.5deg) translateX(3cqw);
 }
-.paint-text .l3 {
+.paint-text p.l3 {
+	font-size: 9cqw;
 	color: #a349a4;
 	transform: rotate(-2deg) translateX(-4cqw);
 	text-decoration: underline wavy #ff7f27 0.8cqw;
