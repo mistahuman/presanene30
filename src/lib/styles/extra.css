@@ -1003,3 +1003,71 @@ img.msn-avatar {
 		width: calc(100% - 10px);
 	}
 }
+
+/* eMule countdown */
+.window.emule-window {
+	left: calc(50% - 210px);
+	top: 90px;
+	width: 420px;
+}
+.emule {
+	background: #fff;
+}
+.emule-head {
+	background: #ece9d8;
+	border-bottom: 1px solid #aca899;
+	padding: 5px 10px;
+	font-weight: bold;
+}
+.emule-file {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px;
+}
+.emule-bar {
+	position: relative;
+	height: 22px;
+	border: 1px solid #555;
+	background: #ddd;
+}
+.emule-bar span {
+	position: absolute;
+	inset: 0 auto 0 0;
+	background: repeating-linear-gradient(90deg, #1b63d8 0 9px, #5b9bff 9px 11px);
+}
+.emule-bar b {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: #fff;
+	text-shadow: 0 0 3px #000;
+}
+.emule dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 14px;
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+.emule dd {
+	margin: 0;
+	font-weight: bold;
+}
+.emule p {
+	margin: 0;
+}
+@media (max-width: 700px) {
+	.window.emule-window {
+		left: 5px;
+		top: 90px;
+		width: calc(100% - 10px);
+	}
+	/* Five icons in one row. */
+	.desktop-icons {
+		right: 10px;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 4px;
+	}
+}

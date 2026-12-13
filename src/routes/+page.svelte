@@ -9,6 +9,7 @@
 	import Taskbar from '$lib/components/Taskbar.svelte';
 	import Chat from '$lib/components/windows/Chat.svelte';
 	import Contacts from '$lib/components/windows/Contacts.svelte';
+	import Emule from '$lib/components/windows/Emule.svelte';
 	import Folder from '$lib/components/windows/Folder.svelte';
 	import Mines from '$lib/components/windows/Mines.svelte';
 	import Invite from '$lib/components/windows/Invite.svelte';
@@ -53,6 +54,7 @@
 	<Rsvp />
 	<Invite />
 	<Mines />
+	<Emule />
 
 	{#if signedIn}
 		<StartMenu />
