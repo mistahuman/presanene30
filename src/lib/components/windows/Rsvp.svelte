@@ -237,10 +237,10 @@
 					{#if going}
 						<label class="checkrow">
 							<input type="checkbox" bind:checked={answers.plusOne} />
-							Vorrei richiedere un +1 (soggetto all'insindacabile giudizio simpatia di Nene e capienza)
+							Vorrei richiedere un +1 (soggetto all'insindacabile giudizio simpatia di Nene e capienza) *
 						</label>
 						<p class="plusone-rules">
-							raga non è un matrimonio siamo tutti amici non sarete soli promesso!!! i "+ 1" del cuore hanno
+							* raga non è un matrimonio siamo tutti amici non sarete soli promesso!!! i "+ 1" del cuore hanno
 							ricevuto personalmente questo invito non temete, insomma non offendetevi quando vi dirò che non ci
 							stiamo XOXO
 						</p>
