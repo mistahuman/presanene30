@@ -1071,3 +1071,12 @@ img.msn-avatar {
 		gap: 4px;
 	}
 }
+
+/* Small print under the +1 checkbox */
+.plusone-rules {
+	margin: 6px 0 0;
+	padding-left: 20px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #555;
+}

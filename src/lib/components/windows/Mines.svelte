@@ -101,8 +101,8 @@
 <Window
 	id="mines"
 	class="mines-window"
-	title="Campo minato"
-	label="Campo minato"
+	title="Prato nenato"
+	label="Prato nenato"
 	icon="ico-mines"
 >
 	<div class="mines">
